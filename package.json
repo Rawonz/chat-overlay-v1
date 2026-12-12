@@ -1,0 +1,75 @@
+{
+  "name": "kick-overlay",
+  "version": "1.0.0",
+  "description": "Kick, Twitch, YouTube ve TikTok chat'ini ekranın üstünde gösteren overlay",
+  "author": "Chat Overlay contributors",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/unit.js",
+    "dist": "electron-builder --win --publish never"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "kicksdk-js": "^0.2.0",
+    "tiktok-live-connector": "^2.6.0",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.kickoverlay.app",
+    "productName": "Chat Overlay",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "kick.js",
+      "twitch.js",
+      "youtube.js",
+      "tiktok.js",
+      "emotes.js",
+      "obs.js",
+      "renderer/**",
+      "build/tray.png",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/kicksdk-js/**"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "ChatOverlay-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "ChatOverlay-Portable-${version}.${ext}"
+    }
+  },
+  "updateRepo": ""
+}

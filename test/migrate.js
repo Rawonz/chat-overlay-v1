@@ -1,0 +1,10 @@
+const assert=require('assert'),fs=require('fs'),Module=require('module'),{app}=require('electron');
+const got={},o=Module._load;
+Module._load=function(r,...a){ if(r==='./twitch') return {connectTwitch:(x)=>{got.twitch=x.channel;return()=>{}}}; return o.call(this,r,...a); };
+fs.writeFileSync(process.env.DATA_DIR+'/config.json',JSON.stringify({platform:'twitch',channel:'eski',fontSize:22,bounds:{x:99999,y:99999,width:380,height:420}}));
+app.setPath('userData',process.env.DATA_DIR);
+require(process.env.APP_DIR+'/main.js');
+app.whenReady().then(()=>setTimeout(()=>{ try{ assert.strictEqual(got.twitch,'eski');
+ const {screen,BrowserWindow}=require('electron'); const b=BrowserWindow.getAllWindows()[0].getBounds(); const a=screen.getPrimaryDisplay().workArea;
+ assert(b.x+b.width<=a.x+a.width && b.y+b.height<=a.y+a.height,'pencere ekran dışında');
+ console.log('GECTI eski ayar taşındı, ekran dışı konum düzeltildi'); app.exit(0);}catch(e){console.log('KALDI',e.message);app.exit(1);} },2500));

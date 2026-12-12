@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src https://files.kick.com https://static-cdn.jtvnw.net https://*.ggpht.com https://*.googleusercontent.com https://www.gstatic.com https://cdn.7tv.app https://cdn.betterttv.net https://cdn.frankerfacez.com data:; style-src 'self'">
+  <title>Chat Overlay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="panel" hidden>
+    <div id="drag" data-i18n="drag"></div>
+    <label class="row">Kick <input id="ch-kick" class="channel" data-i18n-ph="channel" autocomplete="off"></label>
+    <label class="row">Twitch <input id="ch-twitch" class="channel" data-i18n-ph="channel" autocomplete="off"></label>
+    <label class="row">YouTube <input id="ch-youtube" class="channel" data-i18n-ph="ytChannel" autocomplete="off"></label>
+    <label class="row">TikTok <input id="ch-tiktok" class="channel" data-i18n-ph="channel" autocomplete="off"></label>
+    <button id="connectBtn" data-i18n="connect"></button>
+    <details><summary data-i18n="look"></summary>
+      <label class="text"><span data-i18n="theme"></span> <select id="theme"><option value="classic" data-i18n="classic"></option><option value="neon" data-i18n="neon"></option><option value="minimal" data-i18n="minimal"></option><option value="light" data-i18n="light"></option></select></label>
+      <label><span data-i18n="fontSize"></span> <input id="fontSize" type="range" min="12" max="32"><output></output></label>
+      <label><span data-i18n="opacity"></span> <input id="opacity" type="range" min="30" max="100"><output></output></label>
+      <label><span data-i18n="fade"></span> <input id="fadeSeconds" type="range" min="0" max="60"><output></output></label>
+      <label><span data-i18n="max"></span> <input id="maxMessages" type="range" min="1" max="30"><output></output></label>
+      <label><span data-i18n="width"></span> <input id="width" type="range" min="240" max="900"><output></output></label>
+      <label><span data-i18n="height"></span> <input id="height" type="range" min="160" max="1000"><output></output></label>
+      <label class="text"><span data-i18n="monitor"></span> <select id="monitor"></select></label>
+      <label class="check"><input id="thirdPartyEmotes" type="checkbox"> <span data-i18n="thirdParty"></span></label>
+      <label class="check"><input id="showEvents" type="checkbox"> <span data-i18n="events"></span></label>
+    </details>
+    <details><summary data-i18n="filters"></summary>
+      <label class="check"><input id="hideCommands" type="checkbox"> <span data-i18n="hideCommands"></span></label>
+      <label class="check"><input id="hideBots" type="checkbox"> <span data-i18n="hideBots"></span></label>
+      <label class="text"><span data-i18n="blockedWords"></span> <input id="blockedWords" class="field" data-i18n-ph="comma" autocomplete="off"></label>
+      <label class="text"><span data-i18n="blockedUsers"></span> <input id="blockedUsers" class="field" data-i18n-ph="comma" autocomplete="off"></label>
+      <label class="text"><span data-i18n="highlight"></span> <input id="highlightWords" class="field" data-i18n-ph="comma" autocomplete="off"></label>
+    </details>
+    <details><summary data-i18n="extra"></summary>
+      <label class="text"><span data-i18n="tts"></span> <select id="tts"><option value="off" data-i18n="off"></option><option value="all" data-i18n="all"></option><option value="highlight" data-i18n="highlights"></option><option value="events" data-i18n="eventsOnly"></option></select></label>
+      <label><span data-i18n="rate"></span> <input id="ttsRate" type="range" min="50" max="200"><output></output></label>
+      <label class="check"><input id="obsEnabled" type="checkbox"> <span data-i18n="obs"></span></label>
+      <div class="hint"><span data-i18n="obsHint"></span> <code id="obsUrl"></code></div>
+    </details>
+    <details><summary data-i18n="profiles"></summary>
+      <label class="text"><span data-i18n="profiles"></span> <input id="profileName" class="field" data-i18n-ph="profileName" autocomplete="off"></label>
+      <select id="profileList"></select>
+      <div class="row"><button id="profileSave" class="quiet" data-i18n="save"></button><button id="profileLoad" class="quiet" data-i18n="load"></button><button id="profileDelete" class="quiet" data-i18n="del"></button></div>
+    </details>
+    <details><summary data-i18n="system"></summary>
+      <label class="text"><span data-i18n="language"></span> <select id="language"><option value="tr">Türkçe</option><option value="en">English</option></select></label>
+      <label class="check"><input id="hideFromCapture" type="checkbox"> <span data-i18n="capture"></span></label>
+      <label class="check"><input id="openAtLogin" type="checkbox"> <span data-i18n="login"></span></label>
+      <label class="text"><span data-i18n="hkEdit"></span> <input id="hkEdit" class="field" data-i18n-ph="comma" autocomplete="off"></label>
+      <label class="text"><span data-i18n="hkToggle"></span> <input id="hkToggle" class="field" data-i18n-ph="comma" autocomplete="off"></label>
+    </details>
+    <button id="quitBtn" class="quiet" data-i18n="quit"></button>
+  </div>
+  <div id="resize" hidden></div>
+  <div id="status"></div>
+  <div id="chat"></div>
+  <script src="filter.js"></script>
+  <script src="render.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
